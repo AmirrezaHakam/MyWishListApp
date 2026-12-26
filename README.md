@@ -1,37 +1,13 @@
-# WishList App
+# MyWishListApp
 
-A modern, professional Android application built with **Jetpack Compose** and **Material 3**. This app allows users to create, manage, and track their personal wishes with a beautiful, earthy design and intuitive interactions.
+[![Kotlin](https://img.shields.io/badge/Kotlin-2.2.10-7F52FF?logo=kotlin&logoColor=white)](https://kotlinlang.org/)
+[![Jetpack Compose](https://img.shields.io/badge/Jetpack%20Compose-Material%203-4285F4?logo=jetpackcompose&logoColor=white)](https://developer.android.com/compose)
+[![Android](https://img.shields.io/badge/Android-API%2024%2B-3DDC84?logo=android&logoColor=white)](https://developer.android.com/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-## ✨ Features
+An Android wishlist application built with **Jetpack Compose**, **Material 3**, and **Room** persistence, featuring MVVM architecture, two-step swipe-to-delete interactions, and a custom Earthy color palette.
 
-- **MVVM Architecture**: Clean and scalable project structure.
-- **Room Database**: Local data persistence for storing your wishes safely.
-- **Material 3 Design**: Utilizing a custom earthy color palette for a unique and warm user experience.
-- **Smart Navigation**: Seamless transition between screens using Jetpack Compose Navigation.
-- **Advanced Interactions**:
-  - **Two-Step Swipe-to-Delete**: Swipe an item left to reveal actions, then confirm deletion with a tap.
-  - **Interactive Forms**: Smooth focus management and keyboard actions (Next/Done).
-- **Responsive UI**: Fully optimized for various screen sizes and orientations.
-
-## 🎨 Color Palette
-
-The app features a curated "Earthy" theme:
-- **Olive Drab** (`#606C38`): Primary accents and FAB.
-- **Dark Green** (`#283618`): Headers and secondary elements.
-- **Cornsilk** (`#FEFAE0`): Main background and text fields.
-- **Earth Yellow** (`#DDA15E`): Wish item cards.
-- **Tiger Eye** (`#BC6C25`): Action areas and highlights.
-
-## 🚀 Tech Stack
-
-- **Language**: Kotlin
-- **UI Framework**: Jetpack Compose
-- **Design System**: Material 3
-- **Local Database**: Room
-- **Asynchronous Work**: Kotlin Coroutines & Flow
-- **Dependency Injection**: Manual injection via `Graph` singleton pattern.
-
-## 📸 Screenshots
+## Screenshots
 
 <p align="center">
   <img src="https://github.com/user-attachments/assets/756fb7ae-baa9-4e4a-9c02-a72c133e6ba1" width="30%" alt="Home Screen" />
@@ -39,20 +15,73 @@ The app features a curated "Earthy" theme:
   <img src="https://github.com/user-attachments/assets/b8193e05-b674-409e-b5b8-20db9ff139bc" width="30%" alt="Delete Action" />
 </p>
 
-## 🛠️ Setup & Installation
+## Key Features
 
-1. **Clone the repository**:
+- **MVVM Architecture:** Unidirectional state management with `WishListViewModel` and `WishRepository`.
+- **Local Room Persistence:** Offline CRUD storage backed by `WishDatabase`, `WishDao`, and KSP annotation processing.
+- **Material 3 Earthy Theme:** Custom palette (`#606C38` Olive Drab, `#283618` Dark Green, `#FEFAE0` Cornsilk, `#DDA15E` Earth Yellow, `#BC6C25` Tiger Eye).
+- **Compose Navigation:** Screen transitions between `HomeView` and `AddEditDetailView`.
+- **Two-Step Swipe-to-Delete & Interactive Forms:** Swipe left to reveal actions with explicit delete confirmation, plus keyboard focus actions.
+
+## Tech Stack & Architecture
+
+- **Language:** Kotlin (`2.2.10`), JVM Target 11
+- **UI:** Jetpack Compose (BOM `2024.09.00`), Material 3, Compose Navigation (`2.8.5`)
+- **Persistence:** AndroidX Room (`2.6.1`) with KSP (`2.3.2`)
+- **Async & DI:** Kotlin Coroutines & Flow, manual dependency graph (`Graph.kt`)
+- **SDK:** `minSdk = 24`, `compileSdk = 36`, `targetSdk = 36`
+
+## Prerequisites
+
+- **JDK 11+**
+- **Android Studio** (Ladybug or newer recommended) with **Android SDK 36**
+
+## Installation & Quick Start
+
+1. **Clone the repository:**
    ```bash
    git clone https://github.com/AmirrezaHakam/MyWishListApp.git
+   cd MyWishListApp
    ```
-2. **Open in Android Studio**:
-   - Open Android Studio (Ladybug or newer recommended).
-   - Select `File > Open` and navigate to the project directory.
-3. **Build & Run**:
-   - Let Gradle sync complete.
-   - Select an emulator or physical device.
-   - Click the **Run** button.
+2. **Open in Android Studio** (`File > Open`), let Gradle sync, and click **Run** on an emulator or physical device.
+3. **Or build and test from the command line** (use `.\gradlew.bat` on Windows PowerShell):
+   ```bash
+   # Build debug APK
+   ./gradlew assembleDebug
 
-## 📄 License
+   # Run unit tests
+   ./gradlew testDebugUnitTest
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+   # Run Android lint
+   ./gradlew lintDebug
+   ```
+
+## Project Structure
+
+```text
+.
+├── app/
+│   ├── build.gradle.kts
+│   └── src/main/java/com/example/mywishlistapp/
+│       ├── data/                # Wish entity, WishDao, WishDatabase, WishRepository
+│       ├── ui/theme/            # Color.kt, Theme.kt, Type.kt
+│       ├── Graph.kt             # Manual dependency container
+│       ├── HomeView.kt          # Main wishlist screen
+│       ├── AddEditDetailView.kt # Create / edit wish screen
+│       ├── Navigation.kt        # Compose Navigation host
+│       └── WishListViewModel.kt # UI state & repository coordination
+├── gradle/                      # Version catalog (libs.versions.toml) & wrapper
+├── build.gradle.kts
+├── settings.gradle.kts
+└── LICENSE
+```
+
+## Contributing & Security
+
+- Please read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request.
+- To report a security issue, see [SECURITY.md](SECURITY.md).
+- Release history is tracked in [CHANGELOG.md](CHANGELOG.md).
+
+## License
+
+This project is licensed under the [MIT License](LICENSE).
